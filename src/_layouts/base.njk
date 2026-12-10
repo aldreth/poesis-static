@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% if title and page.url != "/" %}{{ title }} · {% endif %}Poesis, York</title>
+  <meta name="description" content="{{ description or site.description }}" />
+  <meta property="og:title" content="{{ title or 'Poesis' }}" />
+  <meta property="og:description" content="{{ description or site.description }}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
+  <meta property="og:image" content="{{ site.url }}{{ ogImage or '/assets/images/home-campfire.webp' }}" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.bunny.net" />
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=fraunces:400,500,600,400i|figtree:400,500,600&display=swap" />
+  <link rel="stylesheet" href="/assets/css/site.css" />
+  <script src="/assets/js/nav.js" defer></script>
+</head>
+<body class="{{ bodyClass }}">
+  {% include "header.njk" %}
+  <main id="main">
+    {{ content | safe }}
+  </main>
+  {% include "footer.njk" %}
+</body>
+</html>

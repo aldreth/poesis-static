@@ -1,0 +1,80 @@
+---
+layout: base.njk
+title: Imagination event
+permalink: /imagination-event/
+description: What came out of the Rob Hopkins imagination workshop in York on 10 July 2026, hosted by Poesis with the Joseph Rowntree Foundation.
+---
+<article class="page">
+  <header class="page-intro page-intro--with-image">
+    <div class="page-intro__text">
+      <p class="eyebrow">10 July 2026 · with Rob Hopkins</p>
+      <h1>What if the people of York used imagination to build resilience for the future?</h1>
+    </div>
+    <figure class="page-intro__image">
+      <img src="/assets/images/collage-02.jpg" alt="Collage: Imagining a better world" />
+    </figure>
+  </header>
+
+  <div class="prose page-body">
+    <p class="lede">Poesis, in conjunction with the Joseph Rowntree Foundation, ran a workshop with author and imagination activist Rob Hopkins.</p>
+    <p>People of York, representing all different perspectives, were invited to join a special workshop to come together and explore the challenges and opportunities of this beautiful city we are all part of, from a fresh perspective.</p>
+    <p>It was part of a wider touring programme, but also a moment in its own right. We invited around 50 organisations, including schools, community organisations, local authorities, religious groups and big business, to represent York, thinking together about the future of our city.</p>
+    <p>This page shares some of the thinking that came out of the day.</p>
+  </div>
+
+  <section class="what-ifs" id="what-ifs" aria-labelledby="what-ifs-heading">
+    <div class="prose">
+      <h2 id="what-ifs-heading">What ifs</h2>
+      <p>Towards the end of the day, groups formed to have conversations about the <em>What If</em> questions that could help us step towards the <em>What Next</em> we need to build resilience in our city. Here’s what everyone came up with.</p>
+    </div>
+    <ul class="what-ifs__list">
+      {%- for idea in imagination.whatIfs %}
+      <li><span>What if</span> {{ idea }}</li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section class="next-steps" aria-labelledby="next-heading">
+    <div class="prose">
+      <h2 id="next-heading">What next</h2>
+      <p>The top <em>What If</em> questions were then explored in terms of the next steps towards the <em>What Next</em>.</p>
+    </div>
+    <div class="next-steps__grid">
+      {%- for item in imagination.nextSteps %}
+      <section class="next-step">
+        <h3>{{ item.question }}</h3>
+        <ol>
+          {%- for step in item.steps %}
+          <li>{{ step }}</li>
+          {%- endfor %}
+        </ol>
+      </section>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="song" aria-labelledby="song-heading">
+    <div class="prose">
+      <h2 id="song-heading">A song for York</h2>
+      <p>Out of the conversations of the day a song for York was written, and learnt together in the shade of the oak tree.</p>
+      <figure class="song__player">
+        <figcaption>York What If? Song – Rob Hopkins, 2026</figcaption>
+        <audio controls preload="none" src="/assets/audio/york-song.mp3"></audio>
+      </figure>
+    </div>
+  </section>
+
+  <section class="collages" aria-labelledby="collages-heading">
+    <h2 id="collages-heading" class="section-heading">Collages from the day</h2>
+    <ul class="gallery">
+      {%- for c in imagination.collages %}
+      <li>
+        <a href="{{ c.src }}">
+          <img src="{{ c.src }}" alt="Collage: {{ c.title }}" loading="lazy" />
+        </a>
+        <p>{{ c.title }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+</article>

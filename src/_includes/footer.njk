@@ -1,0 +1,17 @@
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__about">
+      <p class="site-footer__name">Poesis</p>
+      <p>{{ site.tagline }}</p>
+    </div>
+    <div>
+      <h2 class="site-footer__heading">Get in touch</h2>
+      <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    </div>
+    <div>
+      <h2 class="site-footer__heading">{{ site.venue.name }}</h2>
+      <address>{{ site.venue.lines | join("<br />") | safe }}</address>
+    </div>
+  </div>
+  <p class="site-footer__small">Poesis, York · 2025–2026</p>
+</footer>

@@ -1,0 +1,24 @@
+[build]
+  command = "npm run build"
+  publish = "_site"
+
+# Old Squarespace addresses
+[[redirects]]
+  from = "/calendar"
+  to = "/past-events/"
+  status = 301
+
+[[redirects]]
+  from = "/past-talks"
+  to = "/past-events/"
+  status = 301
+
+[[redirects]]
+  from = "/what-ifs"
+  to = "/imagination-event/#what-ifs"
+  status = 301
+
+[[redirects]]
+  from = "/cart"
+  to = "/"
+  status = 301

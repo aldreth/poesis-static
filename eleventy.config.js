@@ -1,0 +1,48 @@
+export default function (eleventyConfig) {
+  eleventyConfig.addPassthroughCopy("src/assets");
+
+  // Events are data for the past events page, not pages of their own
+  eleventyConfig.addCollection("events", (api) =>
+    api
+      .getFilteredByGlob("src/events/*.md")
+      .sort((a, b) => b.date - a.date),
+  );
+
+  // [{ year, items }] newest year first
+  eleventyConfig.addFilter("groupByYear", (items) => {
+    const groups = new Map();
+    for (const item of items) {
+      const year = item.date.getFullYear();
+      if (!groups.has(year)) groups.set(year, []);
+      groups.get(year).push(item);
+    }
+    return [...groups].map(([year, items]) => ({ year, items }));
+  });
+
+  eleventyConfig.addFilter("longDate", (date) =>
+    new Intl.DateTimeFormat("en-GB", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: "Europe/London",
+    }).format(date),
+  );
+
+  eleventyConfig.addFilter("isoDate", (date) =>
+    date.toISOString().slice(0, 10),
+  );
+
+  eleventyConfig.addFilter("slug", (s) =>
+    String(s)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, ""),
+  );
+
+  return {
+    dir: { input: "src", includes: "_includes", layouts: "_layouts" },
+    markdownTemplateEngine: "njk",
+    htmlTemplateEngine: "njk",
+  };
+}

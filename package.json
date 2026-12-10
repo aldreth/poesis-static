@@ -1,0 +1,15 @@
+{
+  "name": "poesis-static",
+  "version": "1.0.0",
+  "description": "Static archive of the Poesis (York) website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "rm -rf _site && eleventy",
+    "images": "sh scripts/fetch-images.sh"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "3.1.5"
+  }
+}
