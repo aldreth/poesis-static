@@ -1,6 +1,22 @@
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets");
 
+  // Decap CMS admin: copied as-is, never processed as templates
+  eleventyConfig.addPassthroughCopy("src/admin");
+  eleventyConfig.ignores.add("src/admin/**");
+
+  // Markdown filters for text edited in the CMS and stored in front matter
+  let markdown;
+  eleventyConfig.amendLibrary("md", (lib) => {
+    markdown = lib;
+  });
+  eleventyConfig.addFilter("md", (text) =>
+    text ? markdown.render(String(text)) : "",
+  );
+  eleventyConfig.addFilter("mdInline", (text) =>
+    text ? markdown.renderInline(String(text)) : "",
+  );
+
   // Events are data for the past events page, not pages of their own
   eleventyConfig.addCollection("events", (api) =>
     api

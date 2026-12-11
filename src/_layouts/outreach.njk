@@ -1,0 +1,29 @@
+---
+layout: base.njk
+---
+<article class="page">
+  <header class="page-intro">
+    <div class="page-intro__text">
+      <h1>{{ heading or title }}</h1>
+      {% if lede %}<p class="lede">{{ lede | mdInline | safe }}</p>{% endif %}
+    </div>
+  </header>
+
+  {% for project in projects %}
+  <section class="feature{% if loop.index is even %} feature--flip{% endif %}">
+    {% if project.image and project.image.src %}
+    <figure class="feature__image"><img src="{{ project.image.src }}" alt="{{ project.image.alt }}" loading="lazy" /></figure>
+    {% endif %}
+    <div class="feature__text prose">
+      {% if project.eyebrow %}<p class="eyebrow">{{ project.eyebrow }}</p>{% endif %}
+      <h2>{{ project.title }}</h2>
+      {{ project.body | md | safe }}
+      {% if project.link and project.link.url %}
+      <p><a class="link-arrow" href="{{ project.link.url }}">{{ project.link.text }}</a></p>
+      {% endif %}
+    </div>
+  </section>
+  {% endfor %}
+
+  {% if content | trim %}<div class="prose page-body">{{ content | safe }}</div>{% endif %}
+</article>

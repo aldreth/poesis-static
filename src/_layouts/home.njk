@@ -1,0 +1,33 @@
+---
+layout: base.njk
+---
+<section class="home-hero">
+  <div class="home-hero__text">
+    {% if eyebrow %}<p class="eyebrow">{{ eyebrow }}</p>{% endif %}
+    <h1>{{ title }}</h1>
+    {% if lede %}<p class="lede">{{ lede | mdInline | safe }}</p>{% endif %}
+    {{ content | safe }}
+  </div>
+  {% if image and image.src %}
+  <figure class="home-hero__image">
+    <img src="{{ image.src }}" alt="{{ image.alt }}" />
+  </figure>
+  {% endif %}
+</section>
+
+{% if cards %}
+<section class="explore" aria-labelledby="explore-heading">
+  <h2 id="explore-heading" class="section-heading">{{ cardsHeading }}</h2>
+  <ul class="explore__list">
+    {% for card in cards %}
+    <li class="explore__card">
+      {% if card.image %}<img src="{{ card.image }}" alt="" loading="lazy" />{% endif %}
+      <div>
+        <h3><a href="{{ card.url }}">{{ card.title }}</a></h3>
+        <p>{{ card.text | mdInline | safe }}</p>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}

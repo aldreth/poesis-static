@@ -1,20 +1,17 @@
 ---
 layout: base.njk
-title: Past events
-permalink: /past-events/
-description: The archive of Poesis talks, dialogues and workshops at Jacobs Well, York.
 ---
 <article class="page">
   <header class="page-intro">
     <div class="page-intro__text">
-      <h1>Past events</h1>
-      <p class="lede">An archive of our talks, dialogues and workshops. All of them took place at Jacobs Well, Trinity Lane, York, and most were followed by a one-pot vegan supper and discussion.</p>
+      <h1>{{ title }}</h1>
+      {% if lede %}<p class="lede">{{ lede | mdInline | safe }}</p>{% endif %}
     </div>
   </header>
 
-  <aside class="callout">
-    <p>Alongside the talks we ran a weekly <a href="/singing-circle/">singing circle</a>, and in July 2026 an <a href="/imagination-event/">imagination workshop with Rob Hopkins</a>.</p>
-  </aside>
+  {% if content | trim %}
+  <aside class="callout">{{ content | safe }}</aside>
+  {% endif %}
 
   {% for group in collections.events | groupByYear %}
   <section class="year" aria-labelledby="year-{{ group.year }}">
@@ -22,9 +19,11 @@ description: The archive of Poesis talks, dialogues and workshops at Jacobs Well
     <ol class="events" reversed>
       {% for event in group.items %}
       <li class="event" id="{{ event.data.title | slug }}">
+        {% if event.data.image and event.data.image.src %}
         <figure class="event__image{% if event.data.image.fit == 'contain' %} event__image--contain{% endif %}">
           <img src="{{ event.data.image.src }}" alt="{{ event.data.image.alt }}" loading="lazy" />
         </figure>
+        {% endif %}
         <div class="event__body">
           <p class="event__date"><time datetime="{{ event.date | isoDate }}">{{ event.date | longDate }}</time></p>
           <h3 class="event__title">{{ event.data.title }}</h3>

@@ -2,19 +2,49 @@
 layout: base.njk
 ---
 <article class="page">
-  <header class="page-intro{% if image %} page-intro--with-image{% endif %}">
+  <header class="page-intro{% if image and image.src %} page-intro--with-image{% endif %}">
     <div class="page-intro__text">
       {% if eyebrow %}<p class="eyebrow">{{ eyebrow }}</p>{% endif %}
       <h1>{{ title }}</h1>
-      {% if lede %}<p class="lede">{{ lede | safe }}</p>{% endif %}
+      {% if lede %}<p class="lede">{{ lede | mdInline | safe }}</p>{% endif %}
     </div>
-    {% if image %}
+    {% if image and image.src %}
     <figure class="page-intro__image">
       <img src="{{ image.src }}" alt="{{ image.alt }}" />
     </figure>
     {% endif %}
   </header>
   <div class="page-body prose">
+    {% if pillars %}
+    <div class="pillars">
+      {% for pillar in pillars %}
+      <section class="pillar">
+        <h3>{{ pillar.title }}</h3>
+        <ul>
+          {% for point in pillar.points %}<li>{{ point | mdInline | safe }}</li>{% endfor %}
+        </ul>
+        {% if pillar.example %}<p class="pillar__eg">For example: {{ pillar.example }}</p>{% endif %}
+      </section>
+      {% endfor %}
+    </div>
+    {% endif %}
+
     {{ content | safe }}
+
+    {% if highlights and highlights.items %}
+    <h2>{{ highlights.heading }}</h2>
+    <ul class="both-and">
+      {% for item in highlights.items %}<li>{{ item | mdInline | safe }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if showContactDetails %}
+    <dl class="contact-list">
+      <dt>Email</dt>
+      <dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd>
+      <dt>Address</dt>
+      <dd>{{ site.venue.name }}<br />{{ site.venue.lines | join("<br />") | safe }}</dd>
+    </dl>
+    {% endif %}
   </div>
 </article>

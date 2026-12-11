@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="/assets/css/site.css" />
   <script src="/assets/js/nav.js" defer></script>
 </head>
-<body class="{{ bodyClass }}">
+<body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
   {% include "header.njk" %}
   <main id="main">
     {{ content | safe }}

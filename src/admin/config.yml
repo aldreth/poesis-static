@@ -1,0 +1,338 @@
+# Decap CMS configuration – https://decapcms.org/docs/configuration-options/
+#
+# Local editing: `npm start` runs Eleventy and decap-server together. Open
+# http://localhost:8080/admin/ and changes are written straight to the files
+# in this repo; review and commit them with git as usual.
+local_backend: true
+
+# Editing on the live site: editors sign in with GitHub and need push access
+# to this repo. Each save is a commit on main, which Netlify then deploys.
+# Sign-in goes through Netlify's GitHub OAuth provider (see README).
+backend:
+  name: github
+  repo: aldreth/poesis-static
+  branch: main
+  commit_messages:
+    create: "Add {{collection}} “{{slug}}” (via CMS)"
+    update: "Update {{collection}} “{{slug}}” (via CMS)"
+    delete: "Delete {{collection}} “{{slug}}” (via CMS)"
+    uploadMedia: "Upload “{{path}}” (via CMS)"
+    deleteMedia: "Delete “{{path}}” (via CMS)"
+
+site_url: https://www.poesis.org.uk
+display_url: https://www.poesis.org.uk
+logo_url: /assets/images/logo.webp
+
+media_folder: src/assets/images
+public_folder: /assets/images
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: events
+    label: Past events
+    label_singular: Event
+    description: Talks, dialogues and workshops. They appear on the Past events page, newest first.
+    folder: src/events
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{fields.date}}-{{slug}}"
+    summary: "{{date | date('D MMM YYYY')}} · {{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Speaker, name: speaker, widget: string, required: false, hint: "Who led it, e.g. 'Dr Peter Gardner'" }
+      - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "D MMMM YYYY", time_format: false, picker_utc: true }
+      - label: Image
+        name: image
+        widget: object
+        collapsed: false
+        fields:
+          - { label: Image, name: src, widget: image }
+          - { label: Description (alt text), name: alt, widget: string }
+          - { label: Fit, name: fit, widget: select, required: false, options: [{ label: "Fill the frame (photos)", value: cover }, { label: "Show it all (book covers)", value: contain }], hint: "Leave empty for photos" }
+      - { label: Write-up, name: body, widget: markdown }
+
+  - name: pages
+    label: Pages
+    description: The main pages of the site.
+    editor: { preview: true }
+    files:
+      - name: home
+        label: Home
+        file: src/index.md
+        fields:
+          - &layout { label: Layout, name: layout, widget: hidden }
+          - &permalink { label: URL, name: permalink, widget: hidden }
+          - &eyebrow { label: Small heading, name: eyebrow, widget: string, required: false, hint: "The short coloured line above the heading" }
+          - { label: Heading, name: title, widget: string }
+          - &lede { label: Introduction, name: lede, widget: text, required: false, hint: "The larger text under the heading" }
+          - &body { label: Text, name: body, widget: markdown, required: false }
+          - &image
+            label: Image
+            name: image
+            widget: object
+            required: false
+            collapsed: false
+            fields:
+              - { label: Image, name: src, widget: image, required: false }
+              - { label: Description (alt text), name: alt, widget: string, required: false, hint: "Describe the picture for people who can't see it" }
+          - { label: Cards heading, name: cardsHeading, widget: string }
+          - label: Cards
+            label_singular: Card
+            name: cards
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Links to, name: url, widget: string, hint: "e.g. /past-events/" }
+              - { label: Text, name: text, widget: text }
+              - { label: Image, name: image, widget: image, required: false }
+
+      - name: what
+        label: What
+        file: src/what.md
+        fields:
+          - *layout
+          - *permalink
+          - &title { label: Title, name: title, widget: string, hint: "Used in the browser tab and the menu" }
+          - *lede
+          - *image
+          - *body
+
+      - name: how
+        label: How
+        file: src/how.md
+        fields:
+          - *layout
+          - *permalink
+          - *title
+          - *lede
+          - *image
+          - label: Three pillars
+            label_singular: Pillar
+            name: pillars
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Points, label_singular: Point, name: points, widget: list, field: { label: Point, name: point, widget: string } }
+              - { label: "Examples (after 'For example:')", name: example, widget: string, required: false }
+          - *body
+
+      - name: why
+        label: Why
+        file: src/why.md
+        fields:
+          - *layout
+          - *permalink
+          - *title
+          - *lede
+          - *image
+          - *body
+          - label: Highlighted list
+            name: highlights
+            widget: object
+            collapsed: false
+            fields:
+              - { label: Heading, name: heading, widget: string }
+              - { label: Items, label_singular: Item, name: items, widget: list, hint: "Put the linking words in **bold**", field: { label: Item, name: item, widget: string } }
+
+      - name: about
+        label: About
+        file: src/about.md
+        fields:
+          - *layout
+          - *permalink
+          - *title
+          - label: Founder
+            name: founder
+            widget: object
+            collapsed: false
+            fields:
+              - { label: Section label, name: heading, widget: string }
+              - { label: Name, name: name, widget: string }
+              - { label: Role, name: role, widget: string, required: false }
+              - { label: Photo, name: photo, widget: image, required: false }
+              - { label: Biography, name: bio, widget: markdown }
+          - label: Advisors
+            name: advisors
+            widget: object
+            collapsed: false
+            fields:
+              - { label: Heading, name: heading, widget: string }
+              - label: People
+                label_singular: Person
+                name: people
+                widget: list
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: Name, name: name, widget: string }
+                  - { label: Biography, name: bio, widget: markdown }
+          - label: Location image
+            name: locationImage
+            widget: object
+            required: false
+            collapsed: false
+            fields:
+              - { label: Image, name: src, widget: image, required: false }
+              - { label: Description (alt text), name: alt, widget: string, required: false }
+          - { label: Location and network text, name: body, widget: markdown, required: false }
+
+      - name: outreach
+        label: Outreach
+        file: src/outreach.md
+        fields:
+          - *layout
+          - *permalink
+          - *title
+          - { label: Heading, name: heading, widget: string, required: false }
+          - *lede
+          - label: Projects
+            label_singular: Project
+            name: projects
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - *eyebrow
+              - { label: Title, name: title, widget: string }
+              - *image
+              - { label: Text, name: body, widget: markdown }
+              - label: Link
+                name: link
+                widget: object
+                required: false
+                fields:
+                  - { label: Link text, name: text, widget: string, required: false }
+                  - { label: Links to, name: url, widget: string, required: false }
+
+      - name: singing-circle
+        label: Singing circle
+        file: src/singing-circle.md
+        fields:
+          - *layout
+          - *permalink
+          - *title
+          - &description { label: Search engine description, name: description, widget: text, required: false, hint: "Shown in search results and link previews" }
+          - *eyebrow
+          - *lede
+          - *image
+          - *body
+          - label: Facts box
+            label_singular: Fact
+            name: facts
+            widget: list
+            summary: "{{fields.label}}: {{fields.value}}"
+            fields:
+              - { label: Label, name: label, widget: string }
+              - { label: Value, name: value, widget: string }
+
+      - name: imagination-event
+        label: Imagination event
+        file: src/imagination-event.md
+        fields:
+          - *layout
+          - *permalink
+          - *title
+          - *description
+          - *eyebrow
+          - { label: Heading, name: heading, widget: string }
+          - *image
+          - *lede
+          - *body
+          - label: What ifs
+            name: whatIfs
+            widget: object
+            fields:
+              - { label: Heading, name: heading, widget: string }
+              - { label: Introduction, name: intro, widget: markdown }
+              - { label: Ideas, label_singular: Idea, name: items, widget: list, hint: "Each idea follows the words 'What if'", field: { label: Idea, name: idea, widget: string } }
+          - label: What next
+            name: nextSteps
+            widget: object
+            fields:
+              - { label: Heading, name: heading, widget: string }
+              - { label: Introduction, name: intro, widget: markdown }
+              - label: Questions
+                label_singular: Question
+                name: items
+                widget: list
+                summary: "{{fields.question}}"
+                fields:
+                  - { label: Question, name: question, widget: string }
+                  - { label: Next steps, label_singular: Step, name: steps, widget: list, field: { label: Step, name: step, widget: string } }
+          - label: Song
+            name: song
+            widget: object
+            fields:
+              - { label: Heading, name: heading, widget: string }
+              - { label: Introduction, name: intro, widget: markdown }
+              - { label: Caption, name: caption, widget: string }
+              - { label: Audio file, name: file, widget: file, media_folder: /src/assets/audio, public_folder: /assets/audio }
+          - label: Collages
+            name: collages
+            widget: object
+            fields:
+              - { label: Heading, name: heading, widget: string }
+              - label: Collages
+                label_singular: Collage
+                name: items
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - { label: Image, name: image, widget: image }
+
+      - name: past-events
+        label: Past events page
+        file: src/past-events.md
+        fields:
+          - *layout
+          - *permalink
+          - *title
+          - *description
+          - *lede
+          - { label: Note above the list, name: body, widget: markdown, required: false }
+
+      - name: contact
+        label: Contact
+        file: src/contact.md
+        fields:
+          - *layout
+          - *permalink
+          - *title
+          - *lede
+          - *image
+          - { label: Show email and address, name: showContactDetails, widget: boolean, default: true }
+          - *body
+
+  - name: settings
+    label: Settings
+    files:
+      - name: site
+        label: Site details
+        file: src/_data/site.json
+        format: json
+        fields:
+          - { label: Site name, name: name, widget: string }
+          - { label: Web address, name: url, widget: string }
+          - { label: Description, name: description, widget: text, hint: "Default text for search engines and link previews" }
+          - { label: Footer tagline, name: tagline, widget: text }
+          - { label: Email, name: email, widget: string }
+          - label: Venue
+            name: venue
+            widget: object
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Address lines, label_singular: Line, name: lines, widget: list, field: { label: Line, name: line, widget: string } }
+          - label: Menu
+            label_singular: Menu item
+            name: nav
+            widget: list
+            summary: "{{fields.title}} → {{fields.url}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Links to, name: url, widget: string }

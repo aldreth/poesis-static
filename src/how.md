@@ -6,38 +6,24 @@ image:
   src: /assets/images/oak.webp
   alt: A broad old oak tree with sunlight behind it
 lede: Poesis provided a place for people to re-view, re-connect and re-make.
+pillars:
+  - title: Re-view
+    points:
+      - Activities that educate, stimulate and challenge us
+      - Practices that cultivate contemplation, dialogue and wisdom
+    example: talks from thought leaders, philosophy for children
+  - title: Re-connect
+    points:
+      - Activities that nurture creativity, play, art, music, dance, storytelling, sharing
+      - Practices that help us connect to ourselves, others, the wider world (physically, mentally, spiritually), and to what matters
+    example: community folk sessions, young person clay sessions
+  - title: Re-make
+    points:
+      - Activities that invite reflection and action, both individual and collective
+      - Practices that support imagination and creativity, in relation to the future we want to create together
+    example: imagination practices, open project nights
 ---
-<div class="pillars">
-<section class="pillar">
-
-### Re-view
-
-- Activities that educate, stimulate and challenge us
-- Practices that cultivate contemplation, dialogue and wisdom
-
-<p class="pillar__eg">For example: talks from thought leaders, philosophy for children</p>
-</section>
-<section class="pillar">
-
-### Re-connect
-
-- Activities that nurture creativity, play, art, music, dance, storytelling, sharing
-- Practices that help us connect to ourselves, others, the wider world (physically, mentally, spiritually), and to what matters
-
-<p class="pillar__eg">For example: community folk sessions, young person clay sessions</p>
-</section>
-<section class="pillar">
-
-### Re-make
-
-- Activities that invite reflection and action, both individual and collective
-- Practices that support imagination and creativity, in relation to the future we want to create together
-
-<p class="pillar__eg">For example: imagination practices, open project nights</p>
-</section>
-</div>
-
-## Who it is for
+## Who it was for
 
 The activities and practices were for:
 

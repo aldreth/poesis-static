@@ -1,0 +1,81 @@
+---
+layout: base.njk
+---
+<article class="page">
+  <header class="page-intro{% if image and image.src %} page-intro--with-image{% endif %}">
+    <div class="page-intro__text">
+      {% if eyebrow %}<p class="eyebrow">{{ eyebrow }}</p>{% endif %}
+      <h1>{{ heading or title }}</h1>
+    </div>
+    {% if image and image.src %}
+    <figure class="page-intro__image">
+      <img src="{{ image.src }}" alt="{{ image.alt }}" />
+    </figure>
+    {% endif %}
+  </header>
+
+  <div class="prose page-body">
+    {% if lede %}<p class="lede">{{ lede | mdInline | safe }}</p>{% endif %}
+    {{ content | safe }}
+  </div>
+
+  {% if whatIfs and whatIfs.items %}
+  <section class="what-ifs" id="what-ifs" aria-labelledby="what-ifs-heading">
+    <div class="prose">
+      <h2 id="what-ifs-heading">{{ whatIfs.heading }}</h2>
+      {{ whatIfs.intro | md | safe }}
+    </div>
+    <ul class="what-ifs__list">
+      {%- for idea in whatIfs.items %}
+      <li><span>What if</span> {{ idea }}</li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if nextSteps and nextSteps.items %}
+  <section class="next-steps" aria-labelledby="next-heading">
+    <div class="prose">
+      <h2 id="next-heading">{{ nextSteps.heading }}</h2>
+      {{ nextSteps.intro | md | safe }}
+    </div>
+    <div class="next-steps__grid">
+      {%- for item in nextSteps.items %}
+      <section class="next-step">
+        <h3>{{ item.question }}</h3>
+        <ol>
+          {%- for step in item.steps %}<li>{{ step }}</li>{%- endfor %}
+        </ol>
+      </section>
+      {%- endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if song and song.file %}
+  <section class="song" aria-labelledby="song-heading">
+    <div class="prose">
+      <h2 id="song-heading">{{ song.heading }}</h2>
+      {{ song.intro | md | safe }}
+      <figure class="song__player">
+        <figcaption>{{ song.caption }}</figcaption>
+        <audio controls preload="none" src="{{ song.file }}"></audio>
+      </figure>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if collages and collages.items %}
+  <section class="collages" aria-labelledby="collages-heading">
+    <h2 id="collages-heading" class="section-heading">{{ collages.heading }}</h2>
+    <ul class="gallery">
+      {%- for c in collages.items %}
+      <li>
+        <a href="{{ c.image }}"><img src="{{ c.image }}" alt="Collage: {{ c.title }}" loading="lazy" /></a>
+        <p>{{ c.title }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</article>

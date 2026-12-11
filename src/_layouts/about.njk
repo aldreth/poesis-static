@@ -1,0 +1,45 @@
+---
+layout: base.njk
+---
+<article class="page">
+  <header class="page-intro">
+    <div class="page-intro__text">
+      <h1>{{ title }}</h1>
+      {% if lede %}<p class="lede">{{ lede | mdInline | safe }}</p>{% endif %}
+    </div>
+  </header>
+
+  {% if founder %}
+  <section class="founder" aria-labelledby="founder-heading">
+    {% if founder.photo %}<img class="founder__photo" src="{{ founder.photo }}" alt="{{ founder.name }}" />{% endif %}
+    <div class="prose">
+      <h2 id="founder-heading" class="eyebrow">{{ founder.heading or "Founder" }}</h2>
+      <p class="founder__name">{{ founder.name }}</p>
+      {% if founder.role %}<p class="founder__role">{{ founder.role }}</p>{% endif %}
+      {{ founder.bio | md | safe }}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if advisors and advisors.people %}
+  <section class="advisors" aria-labelledby="advisors-heading">
+    <h2 id="advisors-heading" class="section-heading">{{ advisors.heading }}</h2>
+    <ul class="people">
+      {% for person in advisors.people %}
+      <li><h3>{{ person.name }}</h3>{{ person.bio | md | safe }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <section class="location">
+    {% if locationImage and locationImage.src %}
+    <figure class="location__image">
+      <img src="{{ locationImage.src }}" alt="{{ locationImage.alt }}" loading="lazy" />
+    </figure>
+    {% endif %}
+    <div class="prose">
+      {{ content | safe }}
+    </div>
+  </section>
+</article>

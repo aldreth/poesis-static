@@ -10,11 +10,17 @@
   },
   "packageManager": "npm@12.2.2",
   "scripts": {
-    "start": "eleventy --serve",
+    "start": "concurrently --names 11ty,cms --prefix-colors green,magenta \"npm:serve\" \"npm:cms\"",
+    "serve": "eleventy --serve",
+    "cms": "decap-server",
     "build": "rm -rf _site && eleventy",
     "images": "sh scripts/fetch-images.sh"
   },
   "dependencies": {
     "@11ty/eleventy": "3.1.8"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "decap-server": "^3.12.0"
   }
 }

@@ -1,0 +1,28 @@
+---
+layout: base.njk
+---
+<article class="page">
+  <header class="page-intro{% if image and image.src %} page-intro--with-image{% endif %}">
+    <div class="page-intro__text">
+      {% if eyebrow %}<p class="eyebrow">{{ eyebrow }}</p>{% endif %}
+      <h1>{{ title }}</h1>
+      {% if lede %}<p class="lede">{{ lede | mdInline | safe }}</p>{% endif %}
+    </div>
+    {% if image and image.src %}
+    <figure class="page-intro__image page-intro__image--art">
+      <img src="{{ image.src }}" alt="{{ image.alt }}" />
+    </figure>
+    {% endif %}
+  </header>
+
+  <div class="two-col">
+    <div class="prose">{{ content | safe }}</div>
+    {% if facts %}
+    <dl class="facts">
+      {% for fact in facts %}
+      <div><dt>{{ fact.label }}</dt><dd>{{ fact.value | mdInline | safe }}</dd></div>
+      {% endfor %}
+    </dl>
+    {% endif %}
+  </div>
+</article>
