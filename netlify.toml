@@ -2,6 +2,10 @@
   command = "npm run build"
   publish = "_site"
 
+[build.environment]
+  NODE_VERSION = "26.15.0"
+  NPM_VERSION = "12.2.2"
+
 # Old Squarespace addresses
 [[redirects]]
   from = "/calendar"
