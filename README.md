@@ -22,24 +22,28 @@ Uploaded images go into `src/assets/images/`.
 
 ### Editing on the live site
 
-On the deployed site, <https://www.poesis.org.uk/admin/> uses the GitHub
-backend: editors sign in with a GitHub account that has push access to
-`aldreth/poesis-static`, and every save is a commit on `main` (which Netlify
-then builds and deploys). One-off setup:
+On the deployed site, <https://www.poesis.org.uk/admin/> uses Netlify
+Identity and Git Gateway. Editors log in with an email and password – they
+don't need a GitHub account – and each save is committed to `main` on GitHub
+by Git Gateway, which Netlify then builds and deploys. One-off setup, once
+the Netlify site is deploying from the GitHub repo:
 
-1. On GitHub, go to Settings → Developer settings → OAuth Apps → Register a
-   new application. Set the **Authorization callback URL** to
-   `https://api.netlify.com/auth/done`; the other fields can be anything
-   (e.g. homepage `https://www.poesis.org.uk`). Copy the Client ID and
-   generate a Client Secret.
-2. On Netlify, open the site's Project configuration → Security → OAuth →
-   Authentication Providers → Install Provider, choose GitHub and paste in
-   the Client ID and Secret.
-3. To let someone else edit, add them as a collaborator on the GitHub repo.
+1. Netlify → the site → Project configuration → Identity → **Enable Identity**.
+2. Under Identity → Registration, set **Invite only**, so nobody can sign
+   themselves up.
+3. Under Identity → Services → Git Gateway, select **Enable Git Gateway**
+   (it connects to the GitHub repo the site deploys from).
+4. Under the site's **Identity** tab, select **Invite users** and enter the
+   editor's email. The invite links to the home page, where they set a
+   password and are taken to the editor.
 
-Sign-in only works on a domain attached to the Netlify site (the
-`*.netlify.app` address or poesis.org.uk). On localhost the editor uses
-`decap-server` instead, so no sign-in is needed.
+To remove an editor, delete them from the Identity tab.
+
+Note: Netlify has deprecated Git Gateway (Identity itself is staying). It
+still works, but if it is ever switched off the alternative is Decap's GitHub
+backend, which needs each editor to have a GitHub account.
+
+On localhost the editor uses `decap-server` instead, so no login is needed.
 
 The editor's fields are defined in `src/admin/config.yml`. Each page's content
 lives in the front matter of its markdown file (`src/*.md`), and the matching

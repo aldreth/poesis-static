@@ -5,12 +5,11 @@
 # in this repo; review and commit them with git as usual.
 local_backend: true
 
-# Editing on the live site: editors sign in with GitHub and need push access
-# to this repo. Each save is a commit on main, which Netlify then deploys.
-# Sign-in goes through Netlify's GitHub OAuth provider (see README).
+# Editing on the live site: editors log in with a Netlify Identity account
+# (invite only, no GitHub account needed). Git Gateway commits their changes
+# to main on GitHub, and Netlify then deploys. Setup steps are in the README.
 backend:
-  name: github
-  repo: aldreth/poesis-static
+  name: git-gateway
   branch: main
   commit_messages:
     create: "Add {{collection}} “{{slug}}” (via CMS)"

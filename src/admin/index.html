@@ -6,14 +6,14 @@
   <meta name="robots" content="noindex" />
   <title>Poesis · content editor</title>
   <link rel="icon" href="/assets/favicon.png" />
+  <!-- Netlify Identity: logs editors in on the live site. Locally, decap-server
+       is used instead (local_backend in config.yml), so no login is needed. -->
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
 <body>
   <!-- Decap CMS. Locally, run `npm start`: decap-server lets the editor write
-       straight to the files in this repo (see config.yml, local_backend). -->
+       straight to the files in this repo. -->
   <script src="https://unpkg.com/decap-cms@3.18.0/dist/decap-cms.js"></script>
   <script src="/admin/previews.js"></script>
-  <!-- Include the script for netlify identity -->
-  <!-- Comment out to use the cms locally -->
-  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </body>
 </html>

@@ -15,6 +15,11 @@
   <link rel="stylesheet" href="https://fonts.bunny.net/css?family=fraunces:400,500,600,400i|figtree:400,500,600&display=swap" />
   <link rel="stylesheet" href="/assets/css/site.css" />
   <script src="/assets/js/nav.js" defer></script>
+  {%- if page.url == "/" %}
+  <!-- Finishes Netlify Identity invite and password-reset links, then opens the editor -->
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <script src="/assets/js/identity-redirect.js"></script>
+  {%- endif %}
 </head>
 <body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
   {% include "header.njk" %}
