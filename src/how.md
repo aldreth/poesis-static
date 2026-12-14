@@ -11,21 +11,21 @@ pillars:
     points:
       - Activities that educate, stimulate and challenge us
       - Practices that cultivate contemplation, dialogue and wisdom
-    example: talks from thought leaders, philosophy for children
+    example: ""
   - title: Re-connect
     points:
       - Activities that nurture creativity, play, art, music, dance,
         storytelling, sharing
       - Practices that help us connect to ourselves, others, the wider world
         (physically, mentally, spiritually), and to what matters
-    example: community folk sessions, young person clay sessions
+    example: ""
   - title: Re-make
     points:
       - Activities that invite reflection and action, both individual and
         collective
       - Practices that support imagination and creativity, in relation to the
         future we want to create together
-    example: imagination practices, open project nights
+    example: ""
 ---
 ## Who it was for
 
