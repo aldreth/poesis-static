@@ -16,10 +16,10 @@ cards:
     image: /assets/images/mountains-campfire.jpg
     text: Talks, dialogues and workshops at Jacobs Well, with a one-pot supper and
       conversation.
-  - title: Singing circle
+  - title: Singing circles
     url: /singing-circle/
     image: /assets/images/singing-circle.webp
-    text: Wednesday evenings of singing for the joy of it, from September 2025.
+    text: Singing for the joy of it.
   - title: Imagination event
     url: /imagination-event/
     image: /assets/images/collage-03.jpg
