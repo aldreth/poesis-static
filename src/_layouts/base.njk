@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{% if title and page.url != "/" %}{{ title }} · {% endif %}Poesis, York</title>
   <meta name="description" content="{{ description or site.description }}" />
+  {%- if noindex %}
+  <meta name="robots" content="noindex" />
+  {%- endif %}
   <meta property="og:title" content="{{ title or 'Poesis' }}" />
   <meta property="og:description" content="{{ description or site.description }}" />
   <meta property="og:type" content="website" />

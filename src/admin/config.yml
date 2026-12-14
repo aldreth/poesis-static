@@ -306,6 +306,20 @@ collections:
           - *lede
           - { label: Note above the list, name: body, widget: markdown, required: false }
 
+      - name: not-found
+        label: Page not found (404)
+        file: src/404.md
+        fields:
+          - *layout
+          - *permalink
+          - { label: Hidden from collections, name: eleventyExcludeFromCollections, widget: hidden }
+          - { label: Hidden from search engines, name: noindex, widget: hidden }
+          - *eyebrow
+          - *title
+          - *lede
+          - *image
+          - *body
+
       - name: contact
         label: Contact
         file: src/contact.md

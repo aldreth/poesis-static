@@ -164,6 +164,7 @@ for (const name of [
   "imagination-event",
   "past-events",
   "contact",
+  "not-found",
 ]) {
   CMS.registerPreviewTemplate(name, PagePreview);
 }
