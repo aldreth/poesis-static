@@ -10,7 +10,7 @@ layout: base.njk
     </div>
     {% if image and image.src %}
     <figure class="page-intro__image">
-      <img src="{{ image.src }}" alt="{{ image.alt }}" />
+      <img src="{{ image.src }}" alt="{{ image.alt }}" sizes="(min-width: 52rem) 36rem, 100vw" loading="eager" fetchpriority="high" />
     </figure>
     {% endif %}
   </header>

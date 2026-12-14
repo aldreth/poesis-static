@@ -17,7 +17,8 @@
     "images": "sh scripts/fetch-images.sh"
   },
   "dependencies": {
-    "@11ty/eleventy": "3.1.8"
+    "@11ty/eleventy": "3.1.8",
+    "@11ty/eleventy-img": "7.1.1"
   },
   "devDependencies": {
     "concurrently": "^10.1.0",

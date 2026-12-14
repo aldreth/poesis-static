@@ -10,7 +10,7 @@ layout: base.njk
   </div>
   {% if image and image.src %}
   <figure class="home-hero__image">
-    <img src="{{ image.src }}" alt="{{ image.alt }}" />
+    <img src="{{ image.src }}" alt="{{ image.alt }}" sizes="(min-width: 52rem) 36rem, 100vw" loading="eager" fetchpriority="high" />
   </figure>
   {% endif %}
 </section>
@@ -21,7 +21,7 @@ layout: base.njk
   <ul class="explore__list">
     {% for card in cards %}
     <li class="explore__card">
-      {% if card.image %}<img src="{{ card.image }}" alt="" loading="lazy" />{% endif %}
+      {% if card.image %}<img src="{{ card.image }}" alt="" sizes="(min-width: 52rem) 24rem, 100vw" />{% endif %}
       <div>
         <h3><a href="{{ card.url }}">{{ card.title }}</a></h3>
         <p>{{ card.text | mdInline | safe }}</p>

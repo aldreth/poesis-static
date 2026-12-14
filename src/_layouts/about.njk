@@ -11,7 +11,7 @@ layout: base.njk
 
   {% if founder %}
   <section class="founder" aria-labelledby="founder-heading">
-    {% if founder.photo %}<img class="founder__photo" src="{{ founder.photo }}" alt="{{ founder.name }}" />{% endif %}
+    {% if founder.photo %}<img class="founder__photo" src="{{ founder.photo }}" alt="{{ founder.name }}" sizes="20rem" loading="eager" fetchpriority="high" />{% endif %}
     <div class="prose">
       <h2 id="founder-heading" class="eyebrow">{{ founder.heading or "Founder" }}</h2>
       <p class="founder__name">{{ founder.name }}</p>
@@ -35,7 +35,7 @@ layout: base.njk
   <section class="location">
     {% if locationImage and locationImage.src %}
     <figure class="location__image">
-      <img src="{{ locationImage.src }}" alt="{{ locationImage.alt }}" loading="lazy" />
+      <img src="{{ locationImage.src }}" alt="{{ locationImage.alt }}" sizes="(min-width: 52rem) 32rem, 100vw" />
     </figure>
     {% endif %}
     <div class="prose">

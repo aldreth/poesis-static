@@ -1,5 +1,20 @@
+import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
+
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets");
+
+  // Every <img> in the built pages is resized into WebP at a few widths with a
+  // srcset, so phones don't download 1500px originals. Templates set `sizes`
+  // (how wide the image is shown) and mark the main image of a page as eager.
+  eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
+    formats: ["webp"],
+    widths: [400, 800, 1200],
+    urlPath: "/assets/img/",
+    outputDir: "_site/assets/img/",
+    htmlOptions: {
+      imgAttributes: { loading: "lazy", decoding: "async", sizes: "100vw" },
+    },
+  });
 
   // Decap CMS admin: copied as-is, never processed as templates
   eleventyConfig.addPassthroughCopy("src/admin");

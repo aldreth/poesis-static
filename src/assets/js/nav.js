@@ -1,12 +1,10 @@
-// Small-screen menu: the nav is visible by default, and only collapses
-// once this script has run, so it still works without JavaScript.
+// Small-screen menu. An inline script in <head> adds the .js class before the
+// first paint, so the menu starts collapsed instead of collapsing after the page
+// has drawn (a layout shift). Without JavaScript the nav stays visible.
 const toggle = document.querySelector(".nav-toggle");
 const nav = document.getElementById("site-nav");
 
 if (toggle && nav) {
-  document.documentElement.classList.add("js");
-  toggle.hidden = false;
-
   const setOpen = (open) => {
     toggle.setAttribute("aria-expanded", String(open));
     nav.classList.toggle("is-open", open);

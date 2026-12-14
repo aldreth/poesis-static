@@ -12,7 +12,7 @@ layout: base.njk
   {% for project in projects %}
   <section class="feature{% if loop.index is even %} feature--flip{% endif %}">
     {% if project.image and project.image.src %}
-    <figure class="feature__image"><img src="{{ project.image.src }}" alt="{{ project.image.alt }}" loading="lazy" /></figure>
+    <figure class="feature__image"><img src="{{ project.image.src }}" alt="{{ project.image.alt }}" sizes="(min-width: 52rem) 33rem, 100vw"{% if loop.first %} loading="eager" fetchpriority="high"{% endif %} /></figure>
     {% endif %}
     <div class="feature__text prose">
       {% if project.eyebrow %}<p class="eyebrow">{{ project.eyebrow }}</p>{% endif %}

@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Before first paint, so the small-screen menu starts collapsed (no layout shift) -->
+  <script>document.documentElement.classList.add("js")</script>
   <title>{% if title and page.url != "/" %}{{ title }} · {% endif %}Poesis, York</title>
   <meta name="description" content="{{ description or site.description }}" />
   {%- if noindex %}
@@ -14,14 +16,13 @@
   <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
   <meta property="og:image" content="{{ site.url }}{{ ogImage or '/assets/images/home-campfire.webp' }}" />
   <link rel="icon" href="/assets/favicon.png" />
-  <link rel="preconnect" href="https://fonts.bunny.net" />
-  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=fraunces:400,500,600,400i|figtree:400,500,600&display=swap" />
+  <link rel="preload" href="/assets/fonts/fraunces-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/site.css" />
   <script src="/assets/js/nav.js" defer></script>
   {%- if page.url == "/" %}
-  <!-- Finishes Netlify Identity invite and password-reset links, then opens the editor -->
-  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-  <script src="/assets/js/identity-redirect.js"></script>
+  <!-- Finishes Netlify Identity invite and password-reset links (loads the widget only when needed), then opens the editor -->
+  <script src="/assets/js/identity-redirect.js" defer></script>
   {%- endif %}
 </head>
 <body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>

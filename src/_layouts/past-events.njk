@@ -21,7 +21,7 @@ layout: base.njk
       <li class="event" id="{{ event.data.title | slug }}">
         {% if event.data.image and event.data.image.src %}
         <figure class="event__image{% if event.data.image.fit == 'contain' %} event__image--contain{% endif %}">
-          <img src="{{ event.data.image.src }}" alt="{{ event.data.image.alt }}" loading="lazy" />
+          <img src="{{ event.data.image.src }}" alt="{{ event.data.image.alt }}" sizes="(min-width: 44rem) 16rem, 100vw" />
         </figure>
         {% endif %}
         <div class="event__body">

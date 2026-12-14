@@ -9,7 +9,7 @@ layout: base.njk
     </div>
     {% if image and image.src %}
     <figure class="page-intro__image">
-      <img src="{{ image.src }}" alt="{{ image.alt }}" />
+      <img src="{{ image.src }}" alt="{{ image.alt }}" sizes="(min-width: 52rem) 36rem, 100vw" loading="eager" fetchpriority="high" />
     </figure>
     {% endif %}
   </header>
@@ -77,7 +77,7 @@ layout: base.njk
     <ul class="gallery">
       {%- for c in collages.items %}
       <li>
-        <a href="{{ c.image }}"><img src="{{ c.image }}" alt="Collage: {{ c.title }}" loading="lazy" /></a>
+        <a href="{{ c.image }}"><img src="{{ c.image }}" alt="Collage: {{ c.title }}" sizes="(min-width: 40rem) 20rem, 100vw" /></a>
         <p>{{ c.title }}</p>
       </li>
       {%- endfor %}

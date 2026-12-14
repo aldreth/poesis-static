@@ -1,6 +1,17 @@
 /* Poesis – site styles
    Mobile first. One file, no framework. */
 
+/* ---------- Fonts ----------
+   Self-hosted Latin subsets of Fraunces and Figtree (SIL Open Font License),
+   from fonts.bunny.net. */
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/fraunces-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-style: italic; font-weight: 400; font-display: swap; src: url("/assets/fonts/fraunces-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 500; font-display: swap; src: url("/assets/fonts/fraunces-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 600; font-display: swap; src: url("/assets/fonts/fraunces-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/figtree-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-style: normal; font-weight: 500; font-display: swap; src: url("/assets/fonts/figtree-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-style: normal; font-weight: 600; font-display: swap; src: url("/assets/fonts/figtree-latin-600-normal.woff2") format("woff2"); }
+
 /* ---------- Tokens ---------- */
 :root {
   --sage: #cbddd0;          /* matches the logo's background */
@@ -173,7 +184,8 @@ strong { font-weight: 600; }
   font: 500 var(--step--1) / 1 var(--sans);
   cursor: pointer;
 }
-.nav-toggle[hidden] { display: none; }
+/* Shown only with JavaScript: the .js class is set by an inline script in <head> */
+html:not(.js) .nav-toggle { display: none; }
 .nav-toggle__bars,
 .nav-toggle__bars::before,
 .nav-toggle__bars::after {
@@ -215,7 +227,7 @@ strong { font-weight: 600; }
 .site-nav a[aria-current="page"] { color: var(--moss-dark); font-weight: 600; }
 
 @media (min-width: 64rem) {
-  .nav-toggle, .nav-toggle:not([hidden]) { display: none; }
+  .nav-toggle { display: none; }
   .site-nav, .js .site-nav:not(.is-open) { display: block; flex-basis: auto; }
   .site-nav ul {
     display: flex;
