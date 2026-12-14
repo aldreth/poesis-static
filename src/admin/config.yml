@@ -242,13 +242,6 @@ collections:
           - *image
           - *lede
           - *body
-          - label: What ifs
-            name: whatIfs
-            widget: object
-            fields:
-              - { label: Heading, name: heading, widget: string }
-              - { label: Introduction, name: intro, widget: markdown }
-              - { label: Ideas, label_singular: Idea, name: items, widget: list, hint: "Each idea follows the words 'What if'", field: { label: Idea, name: idea, widget: string } }
           - label: What next
             name: nextSteps
             widget: object
@@ -284,6 +277,13 @@ collections:
                 fields:
                   - { label: Title, name: title, widget: string }
                   - { label: Image, name: image, widget: image }
+          - label: What ifs
+            name: whatIfs
+            widget: object
+            fields:
+              - { label: Heading, name: heading, widget: string }
+              - { label: Introduction, name: intro, widget: markdown }
+              - { label: Ideas, label_singular: Idea, name: items, widget: list, hint: "Each idea follows the words 'What if'", field: { label: Idea, name: idea, widget: string } }
 
       - name: past-events
         label: Past events page

@@ -19,20 +19,6 @@ layout: base.njk
     {{ content | safe }}
   </div>
 
-  {% if whatIfs and whatIfs.items %}
-  <section class="what-ifs" id="what-ifs" aria-labelledby="what-ifs-heading">
-    <div class="prose">
-      <h2 id="what-ifs-heading">{{ whatIfs.heading }}</h2>
-      {{ whatIfs.intro | md | safe }}
-    </div>
-    <ul class="what-ifs__list">
-      {%- for idea in whatIfs.items %}
-      <li><span>What if</span> {{ idea }}</li>
-      {%- endfor %}
-    </ul>
-  </section>
-  {% endif %}
-
   {% if nextSteps and nextSteps.items %}
   <section class="next-steps" aria-labelledby="next-heading">
     <div class="prose">
@@ -78,5 +64,19 @@ layout: base.njk
     </ul>
   </section>
   <script src="/assets/js/lightbox.js" defer></script>
+  {% endif %}
+
+  {% if whatIfs and whatIfs.items %}
+  <section class="what-ifs" id="what-ifs" aria-labelledby="what-ifs-heading">
+    <div class="prose">
+      <h2 id="what-ifs-heading">{{ whatIfs.heading }}</h2>
+      {{ whatIfs.intro | md | safe }}
+    </div>
+    <ul class="what-ifs__list">
+      {%- for idea in whatIfs.items %}
+      <li><span>What if</span> {{ idea }}</li>
+      {%- endfor %}
+    </ul>
+  </section>
   {% endif %}
 </article>
