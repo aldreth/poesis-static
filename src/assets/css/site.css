@@ -268,6 +268,18 @@ html:not(.js) .nav-toggle { display: none; }
   .brand__mark { --size: 4.5rem; }
 }
 
+/* ---------- Page transitions ----------
+   Moving between pages cross-fades the content while the header stays put
+   (cross-document view transitions). Browsers without support simply load
+   the next page as usual. */
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: site-header; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.2s; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+
 /* ---------- Main layout ---------- */
 main {
   max-width: var(--max);

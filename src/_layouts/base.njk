@@ -26,6 +26,11 @@
   <!-- Finishes Netlify Identity invite and password-reset links (loads the widget only when needed), then opens the editor -->
   <script src="{{ '/assets/js/identity-redirect.js' | hashed }}" defer></script>
   {%- endif %}
+  <!-- Start fetching a page when someone hovers over (or presses on) its link,
+       so it usually opens instantly. Browsers without support ignore this. -->
+  <script type="speculationrules">
+    { "prefetch": [{ "where": { "and": [{ "href_matches": "/*" }, { "not": { "href_matches": "/admin/*" } }] }, "eagerness": "moderate" }] }
+  </script>
 </head>
 <body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
   {% include "header.njk" %}
