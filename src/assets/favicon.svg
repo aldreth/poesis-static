@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- The Poesis logo's fade, without the name (unreadable at tab size).
+       Same colours as .brand__mark in assets/css/site.css. -->
+  <defs>
+    <radialGradient id="fade">
+      <stop offset="0" stop-color="#082a3a"/>
+      <stop offset=".23" stop-color="#274753"/>
+      <stop offset=".42" stop-color="#587579"/>
+      <stop offset=".6" stop-color="#8da5a1"/>
+      <stop offset=".79" stop-color="#b4c8bf"/>
+      <stop offset=".96" stop-color="#cbddd0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="32" r="32" fill="url(#fade)"/>
+</svg>

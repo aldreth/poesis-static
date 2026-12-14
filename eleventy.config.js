@@ -2,6 +2,11 @@ import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
 
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets");
+  // Browsers and iOS also ask for these at the site root, unprompted
+  eleventyConfig.addPassthroughCopy({
+    "src/assets/favicon.ico": "favicon.ico",
+    "src/assets/apple-touch-icon.png": "apple-touch-icon.png",
+  });
 
   // Every <img> in the built pages is resized into WebP at a few widths with a
   // srcset, so phones don't download 1500px originals. Templates set `sizes`

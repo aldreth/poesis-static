@@ -166,10 +166,30 @@ strong { font-weight: 600; }
   gap: 0.5rem 2rem;
 }
 
-.brand img {
-  width: 4rem;
-  height: 4rem;
+/* The logo, drawn in CSS so the fade stays smooth at any size: a dark centre
+   fading out to the sage of the header, with the name in Fraunces. Colours
+   sampled from the original logo image (assets/images/logo.webp). */
+.brand { text-decoration: none; }
+.brand__mark {
+  --size: 4rem;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
   border-radius: 50%;
+  background: radial-gradient(
+    circle closest-side,
+    #082a3a 0%,
+    #274753 23%,
+    #587579 42%,
+    #8da5a1 60%,
+    #b4c8bf 79%,
+    var(--sage) 96%
+  );
+  color: #f6f4ee;
+  font: 400 calc(var(--size) * 0.137) / 1 var(--serif);
+  letter-spacing: 0.01em;
+  padding-top: calc(var(--size) * 0.05); /* the name sits a touch below centre */
 }
 
 .nav-toggle {
@@ -245,7 +265,7 @@ html:not(.js) .nav-toggle { display: none; }
   }
   .site-nav a:hover,
   .site-nav a[aria-current="page"] { background-size: 100% 2px; }
-  .brand img { width: 4.5rem; height: 4.5rem; }
+  .brand__mark { --size: 4.5rem; }
 }
 
 /* ---------- Main layout ---------- */
