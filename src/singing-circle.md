@@ -1,10 +1,12 @@
 ---
 layout: singing-circle.njk
-title: Singing circle
 permalink: /singing-circle/
-description: The Poesis singing circle, led by Jess and Julian, met on Wednesday evenings at Jacobs Well, York, from September 2025 to December 2026.
+title: Singing circles
+description: The Poesis singing circle, led by Jess Watson, met on Wednesday
+  evenings at Jacobs Well, York, from September 2025 to December 2026.
 eyebrow: September 2025 – December 2026
-lede: There are many big challenges we face in the world, so what are all the different ways we can respond? One way is to sing!
+lede: There are many big challenges we face in the world, so what are all the
+  different ways we can respond? One way is to sing!
 image:
   src: /assets/images/singing-circle.webp
   alt: An abstract painting of swirling orange and blue sound with musical notes
