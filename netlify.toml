@@ -27,10 +27,15 @@
   to = "/"
   status = 301
 
-# Fonts and resized images never change at the same URL (eleventy-img names
-# files by a hash of their content), so browsers can keep them for a year.
+# Fonts, the hashed CSS/JS copies (the `hashed` filter) and resized images
+# (eleventy-img) never change at the same URL, so browsers can keep them for a year.
 [[headers]]
   for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/build/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 

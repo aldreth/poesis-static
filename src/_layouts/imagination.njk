@@ -83,7 +83,7 @@ layout: base.njk
       {%- endfor %}
     </ul>
   </section>
-  <script src="/assets/js/lightbox.js" defer></script>
+  <script src="{{ '/assets/js/lightbox.js' | hashed }}" defer></script>
   {% endif %}
 
   {% if whatIfs and whatIfs.items %}

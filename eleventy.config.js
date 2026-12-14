@@ -1,3 +1,6 @@
+import { createHash } from "node:crypto";
+import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
 
 export default function (eleventyConfig) {
@@ -24,6 +27,30 @@ export default function (eleventyConfig) {
   // Decap CMS admin: copied as-is, never processed as templates
   eleventyConfig.addPassthroughCopy("src/admin");
   eleventyConfig.ignores.add("src/admin/**");
+
+  // {{ "/assets/css/site.css" | hashed }} → /assets/build/site.1a2b3c4d.css
+  // A copy named by a hash of its content, so browsers can cache it for a year
+  // (see netlify.toml): an edit gives it a new name. The plain file is still
+  // published for anything that links it directly, such as the CMS preview.
+  const hashedFiles = new Map();
+  eleventyConfig.addFilter("hashed", (url) => {
+    const source = path.join("src", url);
+    const hash = createHash("sha256")
+      .update(readFileSync(source))
+      .digest("hex")
+      .slice(0, 10);
+    const { name, ext } = path.parse(url);
+    const hashedUrl = `/assets/build/${name}.${hash}${ext}`;
+    hashedFiles.set(hashedUrl, source);
+    return hashedUrl;
+  });
+  eleventyConfig.on("eleventy.after", ({ dir }) => {
+    for (const [hashedUrl, source] of hashedFiles) {
+      const target = path.join(dir.output, hashedUrl);
+      mkdirSync(path.dirname(target), { recursive: true });
+      copyFileSync(source, target);
+    }
+  });
 
   // Markdown filters for text edited in the CMS and stored in front matter
   let markdown;
