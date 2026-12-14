@@ -2,7 +2,7 @@
 layout: home.njk
 permalink: /
 eyebrow: York · 2025–2026
-title: Welcome to Poesis (legacy)
+title: Welcome to Poesis
 lede: Poesis was a community space in York where people of all ages came
   together to explore what it means to be human during this time of profound
   planetary change.
