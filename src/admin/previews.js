@@ -8,6 +8,11 @@ CMS.registerPreviewStyle("/admin/preview.css");
 
 const img = (props, src) => (src ? props.getAsset(src).toString() : null);
 
+// widgetFor() throws if the collection has no field with that name, so check
+// first. (Outreach has no main "Text" field, which broke its editor.)
+const hasField = (props, name) =>
+  props.fields.some((field) => field.get("name") === name);
+
 const EventPreview = createClass({
   render() {
     const { entry, widgetFor } = this.props;
@@ -85,20 +90,76 @@ const PagePreview = createClass({
               h("img", { src, alt: data(["image", "alt"]) || "" }),
             ),
         ),
-        h("div", { className: "page-body prose" }, widgetFor("body")),
+        hasField(this.props, "body") &&
+          h("div", { className: "page-body prose" }, widgetFor("body")),
+      ),
+    );
+  },
+});
+
+// Outreach: the intro followed by each project, laid out as on the site.
+const OutreachPreview = createClass({
+  render() {
+    const { entry, widgetsFor } = this.props;
+    const data = (path) => entry.getIn(["data", ...path]);
+    const projects = widgetsFor("projects") || [];
+    return h(
+      "main",
+      {},
+      h(
+        "article",
+        { className: "page" },
+        h(
+          "header",
+          { className: "page-intro" },
+          h(
+            "div",
+            { className: "page-intro__text" },
+            h("h1", {}, data(["heading"]) || data(["title"])),
+            data(["lede"]) && h("p", { className: "lede" }, data(["lede"])),
+          ),
+        ),
+        ...projects.map((project, index) => {
+          const item = project.get("data");
+          const src = item && img(this.props, item.getIn(["image", "src"]));
+          return h(
+            "section",
+            { key: index, className: "feature" + (index % 2 ? " feature--flip" : "") },
+            src &&
+              h(
+                "figure",
+                { className: "feature__image" },
+                h("img", { src, alt: item.getIn(["image", "alt"]) || "" }),
+              ),
+            h(
+              "div",
+              { className: "feature__text prose" },
+              item && item.get("eyebrow") && h("p", { className: "eyebrow" }, item.get("eyebrow")),
+              h("h2", {}, item && item.get("title")),
+              project.getIn(["widgets", "body"]),
+              item &&
+                item.getIn(["link", "url"]) &&
+                h(
+                  "p",
+                  {},
+                  h("a", { className: "link-arrow", href: item.getIn(["link", "url"]) }, item.getIn(["link", "text"])),
+                ),
+            ),
+          );
+        }),
       ),
     );
   },
 });
 
 CMS.registerPreviewTemplate("events", EventPreview);
+CMS.registerPreviewTemplate("outreach", OutreachPreview);
 for (const name of [
   "home",
   "what",
   "how",
   "why",
   "about",
-  "outreach",
   "singing-circle",
   "imagination-event",
   "past-events",
