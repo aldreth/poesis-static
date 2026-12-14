@@ -22,7 +22,7 @@ facts:
   - label: And
     value: A break in the middle for tea and cake
 ---
-The singing circle was simply for the joy of singing: a way of connecting and building community. It was led by Jess and Julian, who see singing as a tool for connection and community building. Believing every voice is unique and powerful, they encouraged people to sing for the pure joy of it, free from judgement, expectation or conforming to any traditional idea of how a voice “should” sound. The intention was to nurture confidence, creativity and a sense of belonging through shared musical experiences.
+The singing circle was simply for the joy of singing: a way of connecting and building community. It was led by Jess Watson, who see singing as a tool for connection and community building. Believing every voice is unique and powerful, they encouraged people to sing for the pure joy of it, free from judgement, expectation or conforming to any traditional idea of how a voice “should” sound. The intention was to nurture confidence, creativity and a sense of belonging through shared musical experiences.
 
 It was open to all ages from 10 upwards, with children accompanied by a parent or guardian, and no singing experience was necessary.
 
