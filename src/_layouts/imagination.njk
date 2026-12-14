@@ -19,6 +19,26 @@ layout: base.njk
     {{ content | safe }}
   </div>
 
+  {% set videoId = video.url | youtubeId if video else "" %}
+  {% if videoId %}
+  <section class="video" aria-label="Video: {{ video.title }}">
+    <figure>
+      <div class="video__frame">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/{{ videoId }}?rel=0"
+          title="{{ video.title }}"
+          loading="lazy"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+      </div>
+      <figcaption>
+        {% if video.caption %}{{ video.caption }} · {% endif %}<a href="https://www.youtube.com/watch?v={{ videoId }}">Watch on YouTube</a>
+      </figcaption>
+    </figure>
+  </section>
+  {% endif %}
+
   {% if nextSteps and nextSteps.items %}
   <section class="next-steps" aria-labelledby="next-heading">
     <div class="prose">

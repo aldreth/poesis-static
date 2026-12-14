@@ -242,6 +242,16 @@ collections:
           - *image
           - *lede
           - *body
+          - label: Video
+            name: video
+            widget: object
+            required: false
+            collapsed: false
+            hint: Shown after the introduction
+            fields:
+              - { label: YouTube link, name: url, widget: string, required: false, hint: "Paste the address of the video, e.g. https://www.youtube.com/watch?v=…" }
+              - { label: Title, name: title, widget: string, required: false, hint: "For screen readers" }
+              - { label: Caption, name: caption, widget: string, required: false }
           - label: What next
             name: nextSteps
             widget: object

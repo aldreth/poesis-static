@@ -159,6 +159,10 @@ whatIfs:
     - caring professions were paid more?
     - businesses were bought locally, supplied locally? Encouragement to shop
       local. “Think global, buy local”?
+video:
+  title: "Imagination Tour 2026: York"
+  url: https://www.youtube.com/watch?v=ACwk9wuNwQA
+  caption: "Imagination Tour 2026: York – a film of the day by the Joseph Rowntree Foundation"
 nextSteps:
   heading: What next
   intro: >-

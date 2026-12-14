@@ -45,6 +45,14 @@ export default function (eleventyConfig) {
     }).format(date),
   );
 
+  // Video ID from any usual YouTube link (watch?v=, youtu.be/, /embed/, /shorts/)
+  eleventyConfig.addFilter("youtubeId", (url) => {
+    const match = String(url || "").match(
+      /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/,
+    );
+    return match ? match[1] : "";
+  });
+
   eleventyConfig.addFilter("isoDate", (date) =>
     date.toISOString().slice(0, 10),
   );
