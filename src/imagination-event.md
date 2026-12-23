@@ -11,6 +11,138 @@ image:
   alt: "Collage: Imagining a better world"
 lede: Poesis, in conjunction with the Joseph Rowntree Foundation, ran a workshop
   with author and imagination activist Rob Hopkins.
+video:
+  title: "Imagination Tour 2026: York"
+  url: https://www.youtube.com/watch?v=ACwk9wuNwQA
+  caption: "Imagination Tour 2026: York – a film of the day by the Joseph Rowntree
+    Foundation"
+nextSteps:
+  heading: What next
+  intro: >-
+    Groups had conversations about the *What If* questions that could help us
+    step towards building resilience in our city. See the bottom of the page for
+    the 100 *What Ifs* created.\
+
+    \
+
+    From these, the top questions were explored in terms of the steps towards the *What Next*.
+  items:
+    - question: What if all children in York could learn to swim in the River Ouse?
+      steps:
+        - River Ouse organisation – get involved
+        - All environmental organisations to get involved
+        - Create a safe space – ways to make access to water happen
+        - Nationalise the water companies
+    - question: What if we had a responsible “anchor institution” network committed to
+        delivering environmental and social good? (e.g. universities, councils,
+        big employers)
+      steps:
+        - Identify and define possible anchor institutions (a mapping exercise)
+        - Convene a citizens’ assembly to determine priorities
+        - Implement a wealth tax to fund projects defined by the community
+        - A dynamic loop system for evaluation
+        - Have a rest, realise we didn’t get it right, and try again
+    - question: What if we had a 4 day working week for all, with Fridays dedicated to
+        citizens’ projects?
+      steps:
+        - Volunteer organisations to be part of a pilot, engaging with bigger
+          employers
+        - Community organisations gather a list of projects that can be done
+        - Gather evidence, data, imagination and creativity to “sell” the idea
+        - We will eat together at big tables on Fridays with shared food
+        - Establish a monthly citizens’ day for all
+    - question: What if we evict the racecourse and grow food on the Knavesmire?
+      steps:
+        - Share the vision – visually, through story, song. Party, thrill, dress
+          up. A pop-up tomorrow
+        - Make a business case for the space – festival tickets fund
+          developments (a community festival ground)
+        - Manifestation in the middle – plant things, show it happening, model
+          the uses of the space
+        - Talk to the people of the racecourse… show them personal possibilities
+    - question: What if school students chose, grew and made the school dinners?
+      steps:
+        - Find a school for a trial run
+        - External help (chefs, nutritional expert, farmer)
+        - A term for learning about cooking, gardening and the right time for
+          which foods
+        - Start growing and gathering the things for it, then actually make it
+          and eat it
+        - Spread it to other schools
+    - question: What if all the new development sites in York had health and wellbeing
+        at the centre?
+      steps:
+        - Get inspiration for York from other countries
+        - Identify key criteria and factors that identify health
+        - Talk to communities about what’s important to them
+        - Health and wellbeing criteria are now page one of the Local Plan in
+          York
+        - Plans get approved to meet the criteria
+    - question: What if all new houses were built of local hay, straw and maize, and
+        we had a training centre?
+      steps:
+        - Research who else is doing similar around the world, and the
+          materials. Identify locations where they could be built
+        - Identify local straw and hay producers and see where we can produce
+          more
+        - Talk to existing colleges and schools about how they could help with
+          the training
+        - Work with organisations who work with people who are homeless or at
+          risk of homelessness to develop training
+    - question: What if public transport was free?
+      steps:
+        - Introduce a tourist tax to raise money to pay for it
+        - Introduce a congestion charge to raise money
+        - Make Park and Rides free
+        - Increase road tax based on vehicle emissions
+        - Improve bike parking and cycle lanes
+    - question: What if there were imagination lessons?
+      steps:
+        - A list of schools. Send the video from today, explain how it works,
+          show the impact
+        - A list of artists and practitioners – a call out
+        - Imagination resources for teachers available online
+        - Get schools to sign up – make it easy! A call out for young
+          imagination ambassadors
+        - Co-facilitate between artist and student. Build a programme together
+    - question: What if money wasn’t the main focus?
+      steps:
+        - Set up a small community that barters, using the skills of the artists
+          and storytellers within the community to show
+        - Thrive
+        - Expand
+        - Party like 1866
+song:
+  heading: A song for York
+  intro: Out of the conversations of the day a song for York was written, and
+    learnt together in the shade of the oak tree.
+  caption: York What If? Song – Rob Hopkins, 2026
+  file: /assets/audio/york-song.mp3
+collages:
+  heading: Collages from the day
+  items:
+    - title: War and Peace
+      image: /assets/images/collage-01.jpg
+    - title: Imagining a better world
+      image: /assets/images/collage-02.jpg
+    - title: Ouse is a beating heart
+      image: /assets/images/collage-03.jpg
+    - title: Carless streets
+      image: /assets/images/collage-04.jpg
+    - title: Rivers rerouted through streets
+      image: /assets/images/collage-05.jpg
+    - title: Buzzzz
+      image: /assets/images/collage-06.jpg
+    - title: Belonging
+      image: /assets/images/collage-07.jpg
+    - title: The art of conversation
+      image: /assets/images/collage-08.jpg
+    - title: An edible garden
+      image: /assets/images/collage-09.jpg
+    - title: The year in big dreams
+      image: /assets/images/collage-10.jpg
+    - title: Into the future of community ownership
+      image: /assets/images/collage-11.jpg
 whatIfs:
   heading: What ifs
   intro: Towards the end of the day, groups formed to have conversations about the
@@ -159,137 +291,6 @@ whatIfs:
     - caring professions were paid more?
     - businesses were bought locally, supplied locally? Encouragement to shop
       local. “Think global, buy local”?
-video:
-  title: "Imagination Tour 2026: York"
-  url: https://www.youtube.com/watch?v=ACwk9wuNwQA
-  caption: "Imagination Tour 2026: York – a film of the day by the Joseph Rowntree Foundation"
-nextSteps:
-  heading: What next
-  intro: >-
-    Groups had conversations about the *What If* questions that could help us
-    step towards building resilience in our city. See the bottom of the page for
-    the 100 *What Ifs* created.\
-
-    \
-
-    From these, the top questions were explored in terms of the steps towards the *What Next*.
-  items:
-    - question: What if all children in York could learn to swim in the River Ouse?
-      steps:
-        - River Ouse organisation – get involved
-        - All environmental organisations to get involved
-        - Create a safe space – ways to make access to water happen
-        - Nationalise the water companies
-    - question: What if we had a responsible “anchor institution” network committed to
-        delivering environmental and social good? (e.g. universities, councils,
-        big employers)
-      steps:
-        - Identify and define possible anchor institutions (a mapping exercise)
-        - Convene a citizens’ assembly to determine priorities
-        - Implement a wealth tax to fund projects defined by the community
-        - A dynamic loop system for evaluation
-        - Have a rest, realise we didn’t get it right, and try again
-    - question: What if we had a 4 day working week for all, with Fridays dedicated to
-        citizens’ projects?
-      steps:
-        - Volunteer organisations to be part of a pilot, engaging with bigger
-          employers
-        - Community organisations gather a list of projects that can be done
-        - Gather evidence, data, imagination and creativity to “sell” the idea
-        - We will eat together at big tables on Fridays with shared food
-        - Establish a monthly citizens’ day for all
-    - question: What if we evict the racecourse and grow food on the Knavesmire?
-      steps:
-        - Share the vision – visually, through story, song. Party, thrill, dress
-          up. A pop-up tomorrow
-        - Make a business case for the space – festival tickets fund
-          developments (a community festival ground)
-        - Manifestation in the middle – plant things, show it happening, model
-          the uses of the space
-        - Talk to the people of the racecourse… show them personal possibilities
-    - question: What if school students chose, grew and made the school dinners?
-      steps:
-        - Find a school for a trial run
-        - External help (chefs, nutritional expert, farmer)
-        - A term for learning about cooking, gardening and the right time for
-          which foods
-        - Start growing and gathering the things for it, then actually make it
-          and eat it
-        - Spread it to other schools
-    - question: What if all the new development sites in York had health and wellbeing
-        at the centre?
-      steps:
-        - Get inspiration for York from other countries
-        - Identify key criteria and factors that identify health
-        - Talk to communities about what’s important to them
-        - Health and wellbeing criteria are now page one of the Local Plan in
-          York
-        - Plans get approved to meet the criteria
-    - question: What if all new houses were built of local hay, straw and maize, and
-        we had a training centre?
-      steps:
-        - Research who else is doing similar around the world, and the
-          materials. Identify locations where they could be built
-        - Identify local straw and hay producers and see where we can produce
-          more
-        - Talk to existing colleges and schools about how they could help with
-          the training
-        - Work with organisations who work with people who are homeless or at
-          risk of homelessness to develop training
-    - question: What if public transport was free?
-      steps:
-        - Introduce a tourist tax to raise money to pay for it
-        - Introduce a congestion charge to raise money
-        - Make Park and Rides free
-        - Increase road tax based on vehicle emissions
-        - Improve bike parking and cycle lanes
-    - question: What if there were imagination lessons?
-      steps:
-        - A list of schools. Send the video from today, explain how it works,
-          show the impact
-        - A list of artists and practitioners – a call out
-        - Imagination resources for teachers available online
-        - Get schools to sign up – make it easy! A call out for young
-          imagination ambassadors
-        - Co-facilitate between artist and student. Build a programme together
-    - question: What if money wasn’t the main focus?
-      steps:
-        - Set up a small community that barters, using the skills of the artists
-          and storytellers within the community to show
-        - Thrive
-        - Expand
-        - Party like 1866
-song:
-  heading: A song for York
-  intro: Out of the conversations of the day a song for York was written, and
-    learnt together in the shade of the oak tree.
-  caption: York What If? Song – Rob Hopkins, 2026
-  file: /assets/audio/york-song.mp3
-collages:
-  heading: Collages from the day
-  items:
-    - title: War and Peace
-      image: /assets/images/collage-01.jpg
-    - title: Imagining a better world
-      image: /assets/images/collage-02.jpg
-    - title: Ouse is a breathing heart
-      image: /assets/images/collage-03.jpg
-    - title: Careless streets
-      image: /assets/images/collage-04.jpg
-    - title: River rerouted
-      image: /assets/images/collage-05.jpg
-    - title: Buzzzz
-      image: /assets/images/collage-06.jpg
-    - title: Belonging
-      image: /assets/images/collage-07.jpg
-    - title: The art of conversation
-      image: /assets/images/collage-08.jpg
-    - title: An edible garden
-      image: /assets/images/collage-09.jpg
-    - title: The year in big dreams
-      image: /assets/images/collage-10.jpg
-    - title: To the future of community ownership
-      image: /assets/images/collage-11.jpg
 ---
 People of York, representing all different perspectives, were invited to join a special workshop to come together and explore the challenges and opportunities of this beautiful city we are all part of, from a fresh perspective.
 
